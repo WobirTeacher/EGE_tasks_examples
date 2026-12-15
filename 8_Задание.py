@@ -13,22 +13,46 @@
 Определите, под каким номером в этом списке стоит последнее слово с чётным номером, которое не начинается с буквы Ч или Л, при этом содержит ровно одну букву И и ровно две буквы Л.
 Примечание. Слово - последовательность идущих подряд букв, не обязательно осмысленная.
 """
+#
+# for i in range(0, 10000000000):
+#     count = i + 1
+#     number = ""
+#     while i > 0:
+#         number += str(i % 6)
+#         i //= 6
+#     number = number[::-1]
+#     number = number.zfill(6)
+#     if len(number)>6:
+#         break
+#     if len(number)==6 \
+#         and number[0] not in ["5","4"] \
+#         and number.count("2") == 1 \
+#         and number.count("4") == 2 \
+#         and count % 2 == 0:
+#         print(count)
 
-for i in range(0, 10000000000):
-    count = i + 1
-    number = ""
+"""
+	
+№ 28696 (Уровень: Сложный)
+
+Сколько существует чисел, четырнадцатеричная запись которых содержит пять цифр, среди которых есть только две нечётные цифры, причём они равны между собой и между ними стоит только одна цифра.
+"""
+counter = 0
+for i in range(1, 10000000000000):
+    num = []
     while i > 0:
-        number += str(i % 6)
-        i //= 6
-    number = number[::-1]
-    if len(number)>6:
+        num.append(i % 14)
+        i //= 14
+    if len(num)> 5:
         break
-    if len(number)==6 \
-        and number[0] not in ["5","4"] \
-        and number.count("2") == 1 \
-        and number.count("4") == 2 \
-        and count % 2 == 0:
-        print(count)
-
-
-
+    if len(num) == 5:
+        count = 0
+        for i in range(0, 5):
+            if num[i] % 2 == 1:
+                count += 1
+        if count == 2:
+            if num[2] % 2 == 1 and (num[0] == num[2] or num[2] == num[4]):
+                counter += 1
+            if num[1] % 2 == 1 and num[1] == num[3]:
+                counter += 1
+print(counter)
