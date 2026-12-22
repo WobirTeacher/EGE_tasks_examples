@@ -13,26 +13,26 @@
 Определите, под каким номером в этом списке стоит последнее слово с чётным номером, которое не начинается с буквы Ч или Л, при этом содержит ровно одну букву И и ровно две буквы Л.
 Примечание. Слово - последовательность идущих подряд букв, не обязательно осмысленная.
 """
-#
-# for i in range(0, 10000000000):
-#     count = i + 1
-#     number = ""
-#     while i > 0:
-#         number += str(i % 6)
-#         i //= 6
-#     number = number[::-1]
-#     number = number.zfill(6)
-#     if len(number)>6:
-#         break
-#     if len(number)==6 \
-#         and number[0] not in ["5","4"] \
-#         and number.count("2") == 1 \
-#         and number.count("4") == 2 \
-#         and count % 2 == 0:
-#         print(count)
+
+for i in range(0, 10000000000):
+    count = i + 1
+    number = ""
+    while i > 0:
+        number += str(i % 6)
+        i //= 6
+    number = number[::-1]
+    number = number.zfill(6)
+    if len(number)>6:
+        break
+    if len(number)==6 \
+        and number[0] not in ["5","4"] \
+        and number.count("2") == 1 \
+        and number.count("4") == 2 \
+        and count % 2 == 0:
+        print(count)
 
 """
-	
+
 № 28696 (Уровень: Сложный)
 
 Сколько существует чисел, четырнадцатеричная запись которых содержит пять цифр, среди которых есть только две нечётные цифры, причём они равны между собой и между ними стоит только одна цифра.
